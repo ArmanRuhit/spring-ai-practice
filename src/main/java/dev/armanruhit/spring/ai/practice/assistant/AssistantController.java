@@ -17,7 +17,7 @@ class AssistantController {
     /**
      * ChatRequest
      */
-    record ChatRequest(@NotBlank String message) {
+    record ChatRequest(@NotBlank String message, String sessionId) {
     }
 
     /**
@@ -30,7 +30,26 @@ class AssistantController {
 
     @PostMapping("/assistant/chat")
     public ChatResponse chat(@Valid @RequestBody ChatRequest request, @RequestHeader("X-User") String username) {
-        return new ChatResponse(assistantService.chat(request.message(), username));
+        return new ChatResponse(assistantService.chat(request.message(),sessionKey(username, request.sessionId()), username));
+    }
+
+    private String sessionKey(String username, String conversation) {
+        String id = conversation == null || conversation.isBlank() ? "default" : conversation;
+        return username+":"+id;
+    }
+    
+    record DraftRequest(@NotBlank String brief) {
+
+    }
+
+    record DraftTextResponse(String text) {
+
+    }
+
+    @PostMapping("/assistant/draft")
+    DraftTextResponse draft(@Valid @RequestBody DraftRequest request, @RequestHeader("X-User") String username) {
+        
+        return new DraftTextResponse(assistantService.draft(request.brief(), username));
     }
     
 }

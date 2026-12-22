@@ -15,4 +15,10 @@ public class CatalogService {
     public List<Product> products() {
         return List.copyOf(products);
     }
+
+    public String describeAll() {
+        return products.stream()
+                    .map(product -> "%s (%d cents)".formatted(product.title(), product.priceCents()))
+                    .reduce("", (left, right) -> left.isEmpty() ? right : left + ";" + right);
+    }
 }

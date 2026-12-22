@@ -26,7 +26,7 @@ class AssistantServiceTest {
     void sendsTheSystemPromptAndUserMessage() {
         model.enqueue("Keyboard and Mouse are in stock.");
 
-        String answer = assistantService.chat("What is in the catalogue?", "ada@example.com");
+        String answer = assistantService.chat("What is in the catalogue?", "ada@example.com:test", "ada@example.com");
 
         assertThat(answer).isEqualTo("Keyboard and Mouse are in stock.");
         assertThat(model.prompts).hasSize(1);
