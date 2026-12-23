@@ -5,13 +5,18 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
+
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 @RestController
-@RequiredArgsConstructor
 class AssistantController {
     
     /**
@@ -27,6 +32,14 @@ class AssistantController {
     }
 
     private final AssistantService assistantService;
+    private final UsageRecorder usageRecorder;
+
+    
+
+    public AssistantController(AssistantService assistantService, UsageRecorder usageRecorder) {
+        this.assistantService = assistantService;
+        this.usageRecorder = usageRecorder;
+    }
 
     @PostMapping("/assistant/chat")
     public ChatResponse chat(@Valid @RequestBody ChatRequest request, @RequestHeader("X-User") String username) {
@@ -47,9 +60,23 @@ class AssistantController {
     }
 
     @PostMapping("/assistant/draft")
-    DraftTextResponse draft(@Valid @RequestBody DraftRequest request, @RequestHeader("X-User") String username) {
-        
-        return new DraftTextResponse(assistantService.draft(request.brief(), username));
+    ProductDraft draft(@Valid @RequestBody DraftRequest request, @RequestHeader("X-User") String username) {
+        return assistantService.draft(request.brief(), username);
+    }
+
+    @PostMapping(value = "/assistant/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    Flux<String> stream(@Valid @RequestBody ChatRequest request, @RequestHeader("X-User") String username) {        
+        return assistantService.stream(request.message(), sessionKey(username, request.sessionId()), username);
+    }
+    
+    
+    record UsageResponse(long totalTokens) {
+    }
+
+
+    @GetMapping("/assistant/usage")
+    UsageResponse usage() {
+        return new UsageResponse(usageRecorder.totalTokens());
     }
     
 }
