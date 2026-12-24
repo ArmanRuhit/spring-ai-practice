@@ -1,0 +1,10 @@
+Northwind Product Handbook
+
+Returns
+Products can be returned within 30 days of delivery. The customer pays return shipping unless the item arrived damaged.
+
+Warranty
+Keyboards and mice include a 12 month warranty against manufacturing defects. Warranty claims need the order number.
+
+Shipping
+Orders over 5000 cents ship free. Standard delivery takes 3 to 5 business days.

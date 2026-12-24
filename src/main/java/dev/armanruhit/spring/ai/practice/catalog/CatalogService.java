@@ -21,4 +21,12 @@ public class CatalogService {
                     .map(product -> "%s (%d cents)".formatted(product.title(), product.priceCents()))
                     .reduce("", (left, right) -> left.isEmpty() ? right : left + ";" + right);
     }
+
+    public List<Product> search(String query) {
+        String needle = query == null ? "" : query.toLowerCase();
+
+        return products.stream()
+                .filter(product -> product.title().toLowerCase().contains(needle))
+                .toList();
+    }
 }

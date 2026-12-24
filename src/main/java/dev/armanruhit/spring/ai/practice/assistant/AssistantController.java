@@ -7,6 +7,8 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Flux;
 
+import java.util.List;
+
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -78,5 +80,15 @@ class AssistantController {
     UsageResponse usage() {
         return new UsageResponse(usageRecorder.totalTokens());
     }
+
+    record AskRequest(@NotBlank String question) {}
+    record AskResponse(String answer, List<String> sources) {}
+    
+    @PostMapping("/assistant/ask")
+    AskResponse ask(@Valid @RequestBody AskRequest request, @RequestHeader("X-User") String username) {
+        AssistantService.AskResult result= assistantService.ask(request.question(), username);
+        return new AskResponse(result.answer(), result.sources());
+    }
+    
     
 }
