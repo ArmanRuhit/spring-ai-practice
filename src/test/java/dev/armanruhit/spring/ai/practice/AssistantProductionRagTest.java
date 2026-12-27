@@ -47,7 +47,7 @@ class AssistantProductionRagTest {
         assertThat(model.prompts.getLast().getInstructions().toString()).contains("5000 cents");
 
         model.enqueue("I do not know.");
-        mvc.perform(.MockMvcRequestBuilders.post("/assistant/ask")
+        mvc.perform(MockMvcRequestBuilders.post("/assistant/ask")
                 .header("X-User", "filter@example.com")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
