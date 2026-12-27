@@ -18,19 +18,40 @@ import org.springframework.core.io.Resource;
 @Configuration(proxyBeanMethods = false)
 class KnowledgeConfig {
     
+    // private final ApplicationRunner ingestHandBook;
+
+
+    // KnowledgeConfig(ApplicationRunner ingestHandBook) {
+    //     this.ingestHandBook = ingestHandBook;
+    // }
+
     @Bean
     VectorStore vectorStore(EmbeddingModel embeddingModel) {
         return SimpleVectorStore.builder(embeddingModel).build();
     }
 
     @Bean
-    ApplicationRunner ingestHandBook(VectorStore vectorStore, @Value("classpath:product-handbook.txt") Resource handbook) {
+    HandbookIngestor handbookIngestor(VectorStore vectorStore, @Value("classpath:product-handbook.txt") Resource handbook) {
+        return new HandbookIngestor(vectorStore, handbook);
+    }
+    
+
+    // @Bean
+    // ApplicationRunner ingestHandBook(VectorStore vectorStore, @Value("classpath:product-handbook.txt") Resource handbook) {
+    //     return args -> {
+    //         List<Document> documents = new TextReader(handbook).read();
+
+    //         List<Document> chunks = TokenTextSplitter.builder().withChunkSize(300).withChunkOverlap(40).build().apply(documents);
+
+    //         vectorStore.add(chunks);
+    //     };
+    // }
+
+
+        @Bean
+    ApplicationRunner ingestHandBook(HandbookIngestor handbookIngestor) {
         return args -> {
-            List<Document> documents = new TextReader(handbook).read();
-
-            List<Document> chunks = TokenTextSplitter.builder().withChunkSize(300).withChunkOverlap(40).build().apply(documents);
-
-            vectorStore.add(chunks);
+            handbookIngestor.ingest();
         };
     }
 }

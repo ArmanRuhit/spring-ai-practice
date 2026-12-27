@@ -74,7 +74,8 @@ public class AssistantGroundingTest {
                     .andExpect(MockMvcResultMatchers.status().isOk())
                     .andExpect(MockMvcResultMatchers.jsonPath("$.answer").value("Returns are accepted within 30 days of delivery."))
                     .andExpect(MockMvcResultMatchers.jsonPath("$.answer").isNotEmpty())
-                    .andExpect(MockMvcResultMatchers.jsonPath("$.sources").isNotEmpty());
+                    .andExpect(MockMvcResultMatchers.jsonPath("$.sources").isNotEmpty())
+                    .andExpect(MockMvcResultMatchers.jsonPath("$.sources[0]").value("product-handbook.txt#returns"));
 
         
         assertThat(model.prompts.getLast().getInstructions().toString()).contains("30 days of delivery.");

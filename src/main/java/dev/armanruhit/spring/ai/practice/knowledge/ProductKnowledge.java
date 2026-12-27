@@ -7,6 +7,8 @@ import org.springframework.ai.rag.retrieval.search.DocumentRetriever;
 import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.filter.Filter;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
@@ -27,5 +29,15 @@ public class ProductKnowledge {
     public List<Document> search(String question, int topK) {
         return vectorStore
                 .similaritySearch(SearchRequest.builder().query(question).topK(topK).similarityThreshold(0.5).build());
+    }
+
+    public List<Document> search(String question, int topK, HandbookSection section) {
+        return vectorStore.similaritySearch(SearchRequest.builder().query(question).topK(topK).similarityThreshold(0.5)
+                .filterExpression(sectionFilter(section))
+                .build());
+    }
+
+    public Filter.Expression sectionFilter(HandbookSection section) {
+        return new FilterExpressionBuilder().eq("section", section.id()).build();
     }
 }

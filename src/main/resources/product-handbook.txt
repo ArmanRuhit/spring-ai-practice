@@ -1,10 +1,8 @@
-Northwind Product Handbook
+# Returns
+Products can be returned within 30 days of delivery. The customer pays the cost of sending an item back unless it arrived damaged. A return needs the order number and the original packaging. Refunds are issued to the original payment method within 5 business days after the warehouse receives the item. Damaged items need a photo attached to the request. Opened keyboards and mice can be returned within 14 days in resalable condition.
 
-Returns
-Products can be returned within 30 days of delivery. The customer pays return shipping unless the item arrived damaged.
+# Warranty
+Keyboards and mice include a 12 month warranty against manufacturing defects. Warranty claims need the order number and a short description of the fault. The cover includes switches, sensors, and charging cables. It does not cover accidental damage, liquid damage, or normal wear. Northwind pays postage for approved claims and aims to repair or replace the item within 10 business days.
 
-Warranty
-Keyboards and mice include a 12 month warranty against manufacturing defects. Warranty claims need the order number.
-
-Shipping
-Orders over 5000 cents ship free. Standard delivery takes 3 to 5 business days.
+# Shipping
+Orders over 5000 cents ship free. Standard delivery takes 3 to 5 business days. Express delivery takes 1 to 2 business days and costs 1500 cents. Orders placed before 14:00 ship the same business day. We deliver to addresses in Malaysia and Singapore. Tracking details are emailed when the parcel leaves the warehouse. Missing or delayed parcels need a report within 14 days of the dispatch date.

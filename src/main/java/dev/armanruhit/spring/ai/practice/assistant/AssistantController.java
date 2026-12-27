@@ -2,8 +2,10 @@ package dev.armanruhit.spring.ai.practice.assistant;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import dev.armanruhit.spring.ai.practice.knowledge.HandbookSection;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Flux;
 
@@ -81,12 +83,12 @@ class AssistantController {
         return new UsageResponse(usageRecorder.totalTokens());
     }
 
-    record AskRequest(@NotBlank String question) {}
+    record AskRequest(@NotBlank String question,  @Pattern(regexp = "returns|warranty|shipping") String section) {}
     record AskResponse(String answer, List<String> sources) {}
     
     @PostMapping("/assistant/ask")
     AskResponse ask(@Valid @RequestBody AskRequest request, @RequestHeader("X-User") String username) {
-        AssistantService.AskResult result= assistantService.ask(request.question(), username);
+        AssistantService.AskResult result= assistantService.ask(request.question(), username, HandbookSection.from(request.section));
         return new AskResponse(result.answer(), result.sources());
     }
     
