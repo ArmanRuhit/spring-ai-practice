@@ -17,13 +17,16 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ProductKnowledge {
     private final VectorStore vectorStore;
+    private final HandbookIndex index;
 
     public DocumentRetriever retriever() {
-        return VectorStoreDocumentRetriever.builder()
+        VectorStoreDocumentRetriever vectorRetriever = VectorStoreDocumentRetriever.builder()
                 .vectorStore(vectorStore)
                 .similarityThreshold(0.5)
-                .topK(4)
+                .topK(6)
                 .build();
+
+        return new HybridDocumentRetriever(vectorRetriever, index, 4);
     }
 
     public List<Document> search(String question, int topK) {

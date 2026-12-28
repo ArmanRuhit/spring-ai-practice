@@ -22,15 +22,18 @@ class HandbookIngestor {
 
     private final VectorStore vectorStore;
     private final Resource handbook;
+    private final HandbookIndex index;
 
-    HandbookIngestor(VectorStore vectorStore, Resource handbook) {
+    HandbookIngestor(VectorStore vectorStore, HandbookIndex index, Resource handbook) {
         this.vectorStore = vectorStore;
         this.handbook = handbook;
+        this.index = index;
     }
 
     int ingest() {
         List<Document> chunks = split(handbook);
         vectorStore.add(chunks);
+        index.replace(chunks);
         return chunks.size();
     }
 

@@ -21,7 +21,9 @@ class HandbookIngestorTest {
 
         String text = "# Returns\n" + "Products can be returned within 30 days. ".repeat(80);
 
-        HandbookIngestor ingestor = new HandbookIngestor(store, new ByteArrayResource(text.getBytes(StandardCharsets.UTF_8)));
+        HandbookIndex index = new HandbookIndex();
+
+        HandbookIngestor ingestor = new HandbookIngestor(store, index, new ByteArrayResource(text.getBytes(StandardCharsets.UTF_8)));
 
         List<Document> chunks = ingestor.split(new ByteArrayResource(text.getBytes(StandardCharsets.UTF_8)));
         JTokkitTokenCountEstimator tokens = new JTokkitTokenCountEstimator();

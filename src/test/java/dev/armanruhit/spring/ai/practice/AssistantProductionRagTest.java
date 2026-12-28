@@ -68,5 +68,21 @@ class AssistantProductionRagTest {
                         """))
                 .andExpect(MockMvcResultMatchers.status().isBadRequest());
     }
+
+    @Test
+    void hybridRetrievalFindsLexicalMatch() throws Exception {
+        model.enqueue("Warranty claims need the order number.");
+        mvc.perform(MockMvcRequestBuilders.post("/assistant/ask")
+                .header("X-User", "hybrid@example.com")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"question":"Which order number is required?"}
+                """))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.answer").value("Warranty claims need the order number."))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.sources").isNotEmpty());
+
+        assertThat(model.prompts.getLast().getInstructions().toString()).contains("order number");
+    }
     
 }

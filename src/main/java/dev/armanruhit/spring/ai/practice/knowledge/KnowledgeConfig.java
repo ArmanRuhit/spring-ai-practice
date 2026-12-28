@@ -31,8 +31,13 @@ class KnowledgeConfig {
     }
 
     @Bean
-    HandbookIngestor handbookIngestor(VectorStore vectorStore, @Value("classpath:product-handbook.txt") Resource handbook) {
-        return new HandbookIngestor(vectorStore, handbook);
+    HandbookIndex handbookIndex() {
+        return new HandbookIndex();
+    }
+
+    @Bean
+    HandbookIngestor handbookIngestor(VectorStore vectorStore, HandbookIndex index, @Value("classpath:product-handbook.txt") Resource handbook) {
+        return new HandbookIngestor(vectorStore, index, handbook);
     }
     
 
